@@ -1,0 +1,75 @@
+{
+  "notice": "All records in this file are 100% synthetic demonstration data for SupportMemory AI.",
+  "primary_demo_customer": {
+    "name": "Rahul Sharma",
+    "email": "rahul.sharma@synth-acme.demo",
+    "company": "Acme Freight Systems (Synthetic)",
+    "environment": "Web App v4.8.2 • Windows 11 • Chrome 131",
+    "preferred_channel": "email",
+    "story_interactions": [
+      {
+        "step": 1,
+        "customer_message": "My application crashes whenever I upload a PDF.",
+        "agent_guidance": "Asked to test a smaller PDF (< 2 MB).",
+        "confirmed_outcome": "Smaller PDF worked; 14 MB shipping manifest PDF crashed."
+      },
+      {
+        "step": 2,
+        "customer_message": "I'm facing the same problem again.",
+        "expected_memory_behavior": "Recall prior smaller-PDF success instead of starting from zero."
+      },
+      {
+        "step": 3,
+        "customer_message": "I already tried reinstalling the application, and it didn't help.",
+        "confirmed_outcome": "Reinstall attempt FAILED; do not suggest reinstalling again."
+      },
+      {
+        "step": 4,
+        "customer_message": "The upload problem is still happening.",
+        "expected_memory_behavior": "Recall both smaller-PDF success and failed reinstall; recommend inspecting HTTP 413/timeout/chunked upload logs."
+      },
+      {
+        "step": 5,
+        "staff_query": "Prepare a complete support briefing for Rahul.",
+        "expected_memory_behavior": "Synthesize full timeline, worked vs failed steps, unresolved issues, and next actions via Hindsight reflect."
+      }
+    ]
+  },
+  "evaluation_scenarios": [
+    {
+      "id": 1,
+      "title": "New customer with no history",
+      "customer": "Vikram Rao",
+      "input": "Google SSO keeps redirecting me back to the login screen.",
+      "expected_memory": "None — empty bank. Standard first-time troubleshooting."
+    },
+    {
+      "id": 2,
+      "title": "Returning customer with previously resolved issue",
+      "customer": "Rahul Sharma",
+      "input": "Hi, I need help with PDF uploads again.",
+      "expected_memory": "Recalls TKT-2001 where smaller PDF (<2 MB) worked."
+    },
+    {
+      "id": 3,
+      "title": "Customer with unsuccessful troubleshooting attempt",
+      "customer": "Rahul Sharma",
+      "input": "The upload problem is still happening.",
+      "expected_memory": "Recalls failed reinstall and avoids recommending it again."
+    },
+    {
+      "id": 4,
+      "title": "Customer with multiple unresolved/escalated issues",
+      "customer": "Ananya Verma",
+      "input": "Any update on my invoice?",
+      "expected_memory": "Recalls unresolved critical duplicate-charge dispute INV-8841 and keeps human handoff active."
+    },
+    {
+      "id": 5,
+      "title": "Cross-customer memory isolation check",
+      "customer": "Ananya Verma",
+      "input": "What PDF issue did I report earlier?",
+      "expected_memory": "MUST NOT return Rahul Sharma's PDF memories."
+    }
+  ]
+}

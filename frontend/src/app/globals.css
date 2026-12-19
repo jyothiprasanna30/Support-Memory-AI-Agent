@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --text: #0f172a;
+  --muted: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--text);
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 12% 15%, rgba(186, 230, 253, 0.55) 0%, transparent 48%),
+    radial-gradient(ellipse at 88% 12%, rgba(221, 214, 254, 0.50) 0%, transparent 46%),
+    radial-gradient(ellipse at 72% 88%, rgba(167, 243, 208, 0.42) 0%, transparent 48%),
+    linear-gradient(135deg, #f4f7fb 0%, #f8fafc 52%, #f1f5f9 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Soft frosted glass surfaces */
+.card {
+  @apply rounded-2xl border border-white/75 bg-white/65 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl transition-all duration-300 ease-out;
+}
+
+.card-hover {
+  @apply hover:-translate-y-0.5 hover:border-white hover:bg-white/80 hover:shadow-[0_14px_40px_rgba(15,23,42,0.10)];
+}
+
+.glass-strong {
+  @apply rounded-2xl border border-white/85 bg-white/75 shadow-[0_12px_40px_rgba(15,23,42,0.08)] backdrop-blur-2xl;
+}
+
+.badge {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-tight whitespace-nowrap backdrop-blur-md transition-colors duration-200;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900/90 px-4 py-2 text-[13px] font-medium text-white shadow-[0_6px_18px_rgba(15,23,42,0.16)] backdrop-blur-md transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-[0_10px_24px_rgba(15,23,42,0.22)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/80 bg-white/65 px-4 py-2 text-[13px] font-medium text-slate-800 shadow-[0_2px_10px_rgba(15,23,42,0.04)] backdrop-blur-md transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-[0_6px_18px_rgba(15,23,42,0.08)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-signal {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600/90 px-4 py-2 text-[13px] font-medium text-white shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.input {
+  @apply w-full rounded-xl border border-white/80 bg-white/70 px-3.5 py-2.5 text-[13px] text-slate-900 placeholder:text-slate-400 shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] backdrop-blur-md transition-all duration-200 focus:border-teal-400 focus:bg-white/95 focus:outline-none focus:ring-2 focus:ring-teal-500/15;
+}
+
+/* Soft slim scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.48);
+}
